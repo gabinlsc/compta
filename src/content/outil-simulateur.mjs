@@ -2,7 +2,7 @@
 import { champ, coche, choisir, radios } from './formulaires.mjs';
 
 export function pageSimulateur() {
-  return `<p class="eyebrow">Outil gratuit · sans compte</p>
+  return `
 <h1>Simulateur : combien me reste-t-il après cotisations ?</h1>
 <p class="lead">Votre chiffre d’affaires, vos cotisations, ce qu’il vous reste.</p>
 <p class="notice info"><strong>Estimation indicative.</strong> Taux issus de <a href="/sources/">sources officielles</a> ; seule votre déclaration fait foi.</p>

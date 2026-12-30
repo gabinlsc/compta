@@ -32,7 +32,7 @@ npm test             # unitaires (dont tests croisés avec la logique PHP) + par
 
 ## Marque
 
-Le site suit le kit de marque StudioGLSC (https://studio.glsc.fr/marque/) : monogramme du kit tel quel (jamais redessiné ni recoloré), palette (bleu #2447D6, encre, bleu pâle, fonds), Inter Display 700 pour les titres et Inter 400/500/600 pour les textes. En thème sombre, le bleu reste le même ; les liens et textes bleus passent au bleu pâle de la palette pour rester lisibles.
+Le site suit la charte de glsc.fr, pas celle de StudioGLSC : logo GLSC.fr (jamais redessiné ni recoloré), police Onest (graisses 400 à 800, réduite aux caractères du français pour rester sous 30 Ko), ciel #DCE5EF, encre #16213F, brique #B4452C, jaune #FFE6A8. Les outils sont rangés dans une boîte à outils dessinée : un objet par outil (`src/content/objets.mjs`). En thème sombre, le quartier passe en version nuit. StudioGLSC n'est cité qu'en texte, comme éditeur.
 
 ## Déployer
 
@@ -50,7 +50,7 @@ Voir [`docs/mise-a-jour-annuelle.md`](docs/mise-a-jour-annuelle.md) et [`docs/a-
 
 ## Licence
 
-MIT. Polices Inter : SIL Open Font License (`src/assets/fonts/LICENSE-Inter-OFL.txt`).
+MIT. Police Onest : SIL Open Font License (`src/assets/fonts/OFL-Onest.txt`).
 
 ## Tests croisés avec la logique PHP
 

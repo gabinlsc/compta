@@ -13,16 +13,21 @@ import { pageRegistre, FAQ_REGISTRE } from './outil-registre.mjs';
 import { pageMentionsSite, FAQ_MENTIONS } from './outil-mentions-site.mjs';
 import { pageStatuts, FAQ_STATUTS } from './outil-statuts.mjs';
 import { blocLiens } from './liens.mjs';
-import { bulle, bulleDe, svg, ICONE_DE } from './icones.mjs';
+import { svg } from './icones.mjs';
+import { objet, CHAT } from './objets.mjs';
 import { COURT } from './courts.mjs';
 
-const carte = (x, base) => x.pret
-  ? `<article class="card"><a class="card-lien" href="${base}${x.slug}/">${bulleDe(x.slug)}<span class="card-t">${esc(x.titre)}</span>${COURT[x.slug] ? `<span class="card-d">${esc(COURT[x.slug])}</span>` : ''}<span class="card-go" aria-hidden="true">→</span></a></article>`
-  : `<article class="card card-bientot">${bulleDe(x.slug)}<span class="card-t">${esc(x.titre)}</span><span class="tag">Bientôt</span></article>`;
+const cours = (slug) => (COURT[slug] ? `<span class="card-d">${esc(COURT[slug])}</span>` : '');
+// Un compartiment de la boîte : l'objet dessiné, puis le nom de l'outil.
+const case_ = (o) => (o.pret
+  ? `<li><a class="case" href="/outils/${o.slug}/">${objet(o.slug)}<span class="case-t">${esc(o.court ?? o.titre)}</span>${cours(o.slug)}</a></li>`
+  : `<li class="case">${objet(o.slug)}<span class="case-t">${esc(o.court ?? o.titre)}</span><span class="tag">Bientôt</span></li>`);
+const boite = (couvercle = '') => `<div class="boite">${couvercle}<ul class="casier">${OUTILS.map(case_).join('')}</ul></div>`;
+const notices = (longues = false) => `<ul class="notices">${GUIDES.filter((g) => g.pret).map((g) => `<li><a href="/guides/${g.slug}/"><strong>${esc(g.titre)}</strong>${longues ? `<span>${esc(g.resume)}</span>` : ''}</a></li>`).join('')}</ul>`;
 const HOME = [['/', 'Accueil']];
 
 
-// Emoji devant le titre des outils et des guides, et sections d'aide repliables (le texte reste dans la page : lisible par les moteurs de recherche et sans JavaScript).
+// Objet dessiné à côté du titre des outils, et sections d'aide repliables (le texte reste dans la page : lisible par les moteurs de recherche et sans JavaScript).
 const ICO_SECTION = { 'Comment ça marche': 'sliders', 'Questions fréquentes': 'message' };
 const plier = (html) => html.replace(/<div class="prose aide-page">([\s\S]*)<\/div>\s*$/, (_, inner) => {
   const [avant, ...blocs] = inner.split('<h2>');
@@ -48,7 +53,8 @@ const pliGuide = (html) => html.replace(/(<h2>[\s\S]*?)(?=<p class="aide">)/, (_
 const decorer = (p) => {
   const slug = p.path.split('/').filter(Boolean).at(-1);
   let b = p.body;
-  if (ICONE_DE[slug] && /^\/(outils|guides)\/[^/]+\/$/.test(p.path)) b = b.replace('<h1>', `<h1>${bulle(ICONE_DE[slug]).replace('bulle', 'bulle bulle-h1')} `);
+    b = b.replace(/<h1>[\s\S]*?<\/h1>/, (h) => h.replace(/ ([?:!])/g, '\u00a0$1').replace('reste-t-il', '<span class="insecable">reste-t-il</span>'));
+  if (/^\/outils\/[^/]+\/$/.test(p.path)) b = b.replace(/<h1>([\s\S]*?)<\/h1>/, (_, titre) => `<div class="tete-outil">${objet(slug)}<h1>${titre}</h1></div>`);
   if (p.path.startsWith('/outils/') && b.includes('aide-page')) b = plier(b);
   if (p.path.startsWith('/guides/') && p.path !== '/guides/') b = pliGuide(b);
   return b;
@@ -63,23 +69,18 @@ export function pages(regles) {
   liste.push({
     path: '/', title: CFG.nom, description: 'Facture, cotisations, échéances, tarif journalier : les outils gratuits du micro-entrepreneur. Sans compte ni cookie, tout se calcule dans votre navigateur.',
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: CFG.nom, url: CFG.origin + '/', inLanguage: 'fr' }],
-    body: `<section class="hero"><p class="eyebrow">${svg('sparkles')} Gratuit · sans compte · sans cookie</p>
-<h1 aria-label="La boîte à outils du micro-entrepreneur"><span class="mot" aria-hidden="true">La</span> <span class="mot" aria-hidden="true">boîte</span> <span class="mot" aria-hidden="true">à</span> <span class="mot" aria-hidden="true">outils</span> <span class="mot" aria-hidden="true">du</span> <span class="mot surligne" aria-hidden="true">micro-entrepreneur</span></h1>
-<p class="lead">Facturez, simulez, anticipez. Tout reste dans votre navigateur.</p>
-<div class="actions"><a class="btn" href="/outils/">${svg('wrench')} Voir les outils</a><a class="btn ghost" href="/sources/">${svg('search')} Sources</a></div>
-<div class="hero-visuel" aria-hidden="true"><span class="flot f1">${svg('receipt')}</span><span class="flot f2">${svg('calculator')}</span><span class="flot f3">${svg('calendar')}</span><span class="flot f4">${svg('timer')}</span></div></section>
-<section class="bloc-accueil"><h2>${svg('wrench', 'ico ico-h2')} Les outils</h2><div class="grid">${OUTILS.map((o) => carte(o, '/outils/')).join('')}</div></section>
-<section class="bloc-accueil"><h2>${svg('book-open', 'ico ico-h2')} Les guides</h2><div class="grid grid-guides">${GUIDES.map((g) => carte(g, '/guides/')).join('')}</div></section>
-<section class="bloc-accueil"><h2>${svg('heart', 'ico ico-h2')} Pourquoi ce site ?</h2><ul class="atouts">
-<li>${bulle('lock')}<div><strong>Rien n’est collecté</strong><p>Ni compte, ni cookie.</p></div></li>
-<li>${bulle('check')}<div><strong>Chiffres sourcés</strong><p>Chaque règle cite sa <a href="/sources/">source</a>.</p></div></li>
-<li>${bulle('code')}<div><strong>Code ouvert</strong><p>Vérifiable sur <a href="${CFG.depot}" rel="noopener">GitHub</a>.</p></div></li></ul></section>`,
+    body: `<section class="accueil">${boite(`<div class="couvercle">${CHAT}<h1>La boîte à outils du micro-entrepreneur</h1><p>Gratuite, sans compte. Tout reste dans votre navigateur.</p><a class="btn" href="/outils/facture-auto-entrepreneur/">Faire une facture</a></div>`)}</section>
+<section class="bloc-accueil deux"><div><h2>Les notices</h2><p class="lead">Pour comprendre une règle avant de s’en servir.</p></div>${notices()}</section>
+<section class="bloc-accueil"><h2>Pourquoi s’y fier</h2><ul class="atouts">
+<li><strong>Rien n’est collecté</strong><p>Ni compte, ni cookie.</p></li>
+<li><strong>Chaque chiffre a sa source</strong><p>Toutes sont sur la page <a href="/sources/">Sources</a>.</p></li>
+<li><strong>Le code est ouvert</strong><p>Vérifiable sur <a href="${CFG.depot}" rel="noopener">GitHub</a>.</p></li></ul></section>`,
   });
 
   liste.push({
     path: '/outils/', title: 'Outils pour micro-entrepreneur', description: 'Générateur de devis et factures, simulateur de revenu net, calendrier des échéances, tarif journalier, livre des recettes : tous les outils, gratuits.',
     crumbs: [...HOME, ['/outils/', 'Outils']],
-    body: `<h1>Outils pour micro-entrepreneur</h1><p class="lead">Gratuits, sans inscription.</p>${avertissement()}<div class="grid">${OUTILS.map((o) => carte(o, '/outils/')).join('')}</div>`,
+    body: `<h1>Outils pour micro-entrepreneur</h1><p class="lead">Gratuits, sans inscription.</p>${boite()}${avertissement()}`,
   });
 
   liste.push({
@@ -158,7 +159,7 @@ export function pages(regles) {
           author: { '@type': 'Person', name: CFG.editeur }, publisher: { '@type': 'Organization', name: CFG.nom, url: CFG.origin + '/' } },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq(g.faq) },
       ],
-      body: `<article class="prose guide"><p class="eyebrow">Guide · mis à jour le ${dateFr(g.miseAJour)}</p><h1>${esc(g.titreLong ?? g.titre)}</h1>${g.corps}
+      body: `<article class="prose guide"><h1>${esc(g.titreLong ?? g.titre)}</h1><p class="maj-le">Mis à jour le ${dateFr(g.miseAJour)}</p>${g.corps}
 <h2>Sources</h2><ul class="sources">${g.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>
 <p class="aide">Page rédigée le ${dateFr(g.publie)}, mise à jour le ${dateFr(g.miseAJour)}. Les chiffres viennent de la page <a href="/sources/">Sources</a>. Ce guide ne remplace pas l’avis d’un expert-comptable.</p>
 ${g.outil ? `<p class="actions"><a class="btn" href="${g.outil[0]}">Ouvrir l’outil : ${esc(g.outil[1])}</a></p>` : ''}</article>`,
@@ -168,7 +169,7 @@ ${g.outil ? `<p class="actions"><a class="btn" href="${g.outil[0]}">Ouvrir l’o
   liste.push({
     path: '/guides/', title: 'Guides pour micro-entrepreneur', description: 'Créer sa micro-entreprise, mentions obligatoires d’une facture, facturation électronique, déclarations, TVA : des guides clairs et sourcés.',
     crumbs: [...HOME, ['/guides/', 'Guides']],
-    body: `<h1>Guides pour micro-entrepreneur</h1><p class="lead">Des explications claires, avec leurs sources officielles et leur date de mise à jour.</p><div class="grid">${GUIDES.map((g) => carte(g, '/guides/')).join('')}</div>`,
+    body: `<h1>Guides pour micro-entrepreneur</h1><p class="lead">Des explications claires, avec leurs sources officielles et leur date de mise à jour.</p>${notices(true)}`,
   });
 
   const lignes = regles.entrees.map((e) => `<tr><td>${esc(e.libelle)}</td><td>${e.statut === 'verifie' ? `<strong>${esc(formaterValeur(e))}</strong>` : '<span class="tag">En cours de vérification</span>'}</td><td>${e.source_url ? `<a href="${esc(e.source_url)}" rel="noopener">${esc(e.source_titre)}</a>` : esc(e.source_titre)}</td><td>${e.verifie_le ? dateFr(e.verifie_le) : '—'}</td><td>${dateFr(e.valable_du)} au ${dateFr(e.valable_au)}</td></tr>`).join('');
@@ -211,7 +212,7 @@ ${enVerif ? `<p class="notice"><strong>${enVerif} donnée${enVerif > 1 ? 's' : '
 <h2>Éditeur du site</h2><p>${esc(CFG.editeur)}, entrepreneur individuel (EI), exerçant sous le nom commercial StudioGLSC.<br>SIREN : en cours d’immatriculation.<br>Adresse du siège : en cours d’immatriculation.<br>E-mail : <a href="mailto:${CFG.email}">${CFG.email}</a></p>
 <h2>Directeur de la publication</h2><p>${esc(CFG.editeur)}.</p>
 <h2>Hébergeur</h2><p>IONOS SE, Elgendorfer Straße 57, 56410 Montabaur, Allemagne.</p>
-<h2>Propriété et code source</h2><p>Le code du site est publié sous licence MIT sur <a href="${CFG.depot}" rel="noopener">GitHub</a>. Les polices Inter sont distribuées sous licence SIL Open Font License.</p>
+<h2>Propriété et code source</h2><p>Le code du site est publié sous licence MIT sur <a href="${CFG.depot}" rel="noopener">GitHub</a>. La police Onest est distribuée sous licence SIL Open Font License.</p>
 <h2>Responsabilité</h2><p>Les outils et les guides donnent des informations et des estimations indicatives, sans valeur de conseil juridique, fiscal ou comptable. Seules les informations publiées par les administrations font foi. Chaque donnée réglementaire est rattachée à sa source sur la page <a href="/sources/">Sources</a>.</p></div>`,
   });
 

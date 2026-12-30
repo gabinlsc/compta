@@ -1,10 +1,9 @@
 // Gabarit commun : en-tête, pied de page, métadonnées, données structurées.
 import CFG from '../site.config.json' with { type: 'json' };
-import { svg } from '../../src/content/icones.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const dateFr = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-export const NAV = [['/outils/', 'Outils', 'wrench'], ['/guides/', 'Guides', 'book-open'], ['/sources/', 'Sources', 'search']];
+export const NAV = [['/outils/', 'Outils'], ['/guides/', 'Guides'], ['/sources/', 'Sources']];
 const FOOT_LEGAL = [['/mentions-legales/', 'Mentions légales'], ['/confidentialite/', 'Confidentialité'], ['/cgu/', 'Conditions d’utilisation'], ['/sources/', 'Sources et mises à jour']];
 
 export function fil(items) { // [[href, libellé], …] : le dernier élément est la page courante
@@ -30,10 +29,10 @@ export function page({ path, title, description, body, crumbs = null, jsonld = [
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${url}">
-<meta name="theme-color" content="#2447d6">
+<meta name="theme-color" content="#DCE5EF">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/onest-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v=${assets.css}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(CFG.nom)}">
@@ -54,10 +53,10 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
   <div class="wrap nav-in">
     <a class="brand" href="/"><img src="/assets/favicon.svg" width="36" height="36" alt=""><span>Compta <small>by glsc</small></span></a>
     <nav class="menu" aria-label="Navigation principale">
-      ${NAV.map(([h, l, e]) => `<a href="${h}"${current(h)}>${svg(e, 'ico ico-nav')} ${l}</a>`).join('')}
+      ${NAV.map(([h, l]) => `<a href="${h}"${current(h)}>${l}</a>`).join('')}
     </nav>
     <form class="search" action="/recherche/" method="get" role="search"><label class="sr-only" for="q">Rechercher sur le site</label><input id="q" name="q" type="search" placeholder="Rechercher…" autocomplete="off" maxlength="80"></form>
-    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Changer de thème (clair ou sombre)" title="Changer de thème"><span aria-hidden="true">◐</span></button>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Changer de thème (clair ou sombre)" title="Changer de thème"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
   </div>
 </header>
 <main id="contenu">
@@ -71,7 +70,7 @@ ${studio ? encartStudio() : ''}
   <div class="wrap">
     <div class="footer-cols">
       <div><p class="footer-logo"><img src="/assets/favicon.svg" width="32" height="32" alt="">${esc(CFG.nom)}</p><p>Outils gratuits pour micro-entrepreneurs. Rien ne quitte votre navigateur.</p></div>
-      <div><h2>Le site</h2><ul><li><a href="/outils/">Outils</a></li><li><a href="/guides/">Guides</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      <div><h2>Le site</h2><ul><li><a href="/outils/">Outils</a></li><li><a href="/guides/">Guides</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://glsc.fr" rel="noopener">Retour au quartier</a></li></ul></div>
       <div><h2>Informations</h2><ul>${FOOT_LEGAL.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li><a href="${CFG.depot}" rel="noopener">Code source</a></li></ul></div>
     </div>
     <p class="small">Ces outils ne constituent ni un conseil juridique, ni un conseil fiscal, ni un conseil comptable. Édité par ${esc(CFG.editeur)} (<a href="${CFG.studio}" rel="noopener">StudioGLSC</a>).</p>

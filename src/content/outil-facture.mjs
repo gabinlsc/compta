@@ -4,7 +4,7 @@ import { champ, coche, choisir, radios } from './formulaires.mjs';
 
 const TYPES_FACTURIERS = 'facture acompte solde';
 export function pageFacture() {
-  return `<p class="eyebrow">Outil gratuit · sans compte</p>
+  return `
 <h1>Devis et factures d’auto-entrepreneur</h1>
 <p class="lead">Devis, facture, acompte ou avoir avec toutes les mentions obligatoires, en PDF.</p>
 <p class="notice info"><strong>Estimation indicative.</strong> Règles officielles (<a href="/sources/">sources</a>) : relisez avant d’envoyer.</p>

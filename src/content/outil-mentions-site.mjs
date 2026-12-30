@@ -2,7 +2,7 @@
 import { champ, coche, choisir } from './formulaires.mjs';
 
 export function pageMentionsSite() {
-  return `<p class="eyebrow">Outil gratuit · sans compte</p>
+  return `
 <h1>Mentions légales et politique de confidentialité de votre site</h1>
 <p class="lead">Quelques questions, et vos mentions légales et votre politique de confidentialité sont prêtes à copier.</p>
 <p class="notice info"><strong>Ne remplace pas un conseil juridique.</strong> Basé sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F37351" rel="noopener">service-public.gouv.fr</a> et la <a href="https://www.cnil.fr/fr/conformite-rgpd-information-des-personnes-et-transparence" rel="noopener">CNIL</a>. Rien n’est envoyé.</p>

@@ -6,8 +6,8 @@ import { FLUX } from './ics-flux.mjs';
 
 export function pageCalendrier() {
   const host = new URL(CFG.origin).host;
-  return `<p class="eyebrow">Outil gratuit · sans compte</p>
-<h1>Calendrier des échéances du micro-entrepreneur</h1>
+  return `
+<h1>Calendrier des échéances du <span class="insecable">micro-entrepreneur</span></h1>
 <p class="lead">Vos dates de déclaration et de paiement, avec rappels, dans votre agenda.</p>
 <p class="notice info"><strong>Dates officielles</strong> (<a href="/sources/">service-public.gouv.fr</a>). Pour la CFE, votre avis d’imposition fait foi.</p>
 <noscript><p class="notice">Le fichier se crée dans votre navigateur : JavaScript est nécessaire. Vous pouvez sinon vous abonner à un calendrier ci-dessous.</p></noscript>
