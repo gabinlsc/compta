@@ -2,7 +2,7 @@
 import { champ, coche, choisir } from './formulaires.mjs';
 
 export function pageTjm() {
-  return `<p class="eyebrow">Outil gratuit · sans compte</p>
+  return `
 <h1>Calculateur de tarif journalier (TJM) et horaire</h1>
 <p class="lead">Le tarif à facturer pour atteindre votre revenu net visé.</p>
 <p class="notice info"><strong>Estimation indicative.</strong> Basée sur les taux publiés (<a href="/sources/">sources</a>).</p>

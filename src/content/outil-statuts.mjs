@@ -13,7 +13,7 @@ const LIGNES = [
 
 export function pageStatuts() {
   const ligne = ([critere, a, b, c]) => `<tr><th scope="row">${critere}</th><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
-  return `<p class="eyebrow">Comparatif · sans compte</p>
+  return `
 <h1>Micro-entreprise, EURL ou SASU : le comparatif</h1>
 <p class="lead">Micro-entreprise, EURL ou SASU : le comparatif, sans promesse de revenu.</p>
 <p class="notice info"><strong>À lire avant de choisir.</strong> Comparatif qualitatif, sans valeur de conseil. Source : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23844" rel="noopener">service-public.gouv.fr</a>, page vérifiée par la DILA le 10 avril 2026.</p>

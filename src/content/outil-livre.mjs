@@ -2,7 +2,7 @@
 import { champ, coche, choisir } from './formulaires.mjs';
 
 export function pageLivre() {
-  return `<p class="eyebrow">Outil gratuit · sans compte</p>
+  return `
 <h1>Livre des recettes et suivi du chiffre d’affaires</h1>
 <p class="lead">Vos encaissements, vos totaux, le montant à déclarer et l’alerte plafond.</p>
 <p class="notice info"><strong>Vos données restent chez vous.</strong> Rien n’est conservé sans votre action : enregistrez dans ce navigateur ou exportez.</p>

@@ -187,7 +187,7 @@ verifier() { # $1 = chemin ; renvoie le code HTTP (000 si la connexion échoue),
   echo "$code"
 }
 if [ "$DRY" = 0 ]; then
-  for path in / /outils/ /sources/ /mentions-legales/ /assets/style.css /assets/app.js /assets/fonts/inter-400.woff2 /sitemap.xml; do
+  for path in / /outils/ /sources/ /mentions-legales/ /assets/style.css /assets/app.js /assets/fonts/onest-latin-variable.woff2 /sitemap.xml; do
     code="$(verifier "$path")"
     case "$code" in
       200) ok "$path → 200" ;;

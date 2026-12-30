@@ -2,7 +2,7 @@
 import { champ } from './formulaires.mjs';
 
 export function pageRegistre() {
-  return `<p class="eyebrow">Outil gratuit · sans compte</p>
+  return `
 <h1>Registre RGPD simplifié pour micro-entrepreneur</h1>
 <p class="lead">Vos fiches de traitement à partir de modèles, prêtes à imprimer.</p>
 <p class="notice info"><strong>Ne remplace pas un conseil juridique.</strong> Contenu minimal décrit par la <a href="https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement" rel="noopener">CNIL</a>. Rien n’est envoyé.</p>
